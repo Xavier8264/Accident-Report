@@ -1,0 +1,54 @@
+; =============================================================================
+; Shop-Floor Accident Notifier - configuration TEMPLATE
+; =============================================================================
+;
+; HOW TO USE:
+;   1. Copy this file to "config.ini" in the same folder.
+;   2. Fill in every value below with your real settings.
+;   3. config.ini is gitignored and must NEVER be committed (it holds secrets).
+;
+; All values below are DUMMY PLACEHOLDERS - replace them.
+; =============================================================================
+
+[twilio]
+; From your Twilio Console: https://console.twilio.com
+; >>> PLACEHOLDER: paste your real Twilio Account SID (starts with "AC...")
+account_sid = ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; >>> PLACEHOLDER: paste your real Twilio Auth Token
+auth_token = your_auth_token_here
+; >>> PLACEHOLDER: the Twilio phone number messages are sent FROM, E.164 format
+from_number = +15550000000
+
+[location]
+; >>> PLACEHOLDER: identifies THIS PC / station in every alert.
+; e.g. "Welding Bay 3", "North Assembly Line", "Shop Floor - Door 2"
+identifier = Shop Floor Station 1
+
+[recipients]
+; The managers who receive every alert. This list is intentionally separate
+; from any other notification system.
+;
+; FORMAT: each line is   <label> = <Name>, <+phone>
+;   - The label on the left (1, 2, 3, ...) is just an identifier; use anything.
+;   - The value is the manager's display name, a comma, then the phone number
+;     in E.164 format (+countrycode...).
+;
+; >>> PLACEHOLDER: replace with your real managers and numbers.
+1 = Manager One, +15551112222
+2 = Manager Two, +15553334444
+3 = Manager Three, +15555556666
+
+[templates]
+; Message wording. Edit freely WITHOUT touching code.
+; Keep bodies SHORT, PLAIN TEXT and UPPERCASE where it adds urgency.
+; Avoid emoji / special characters that may not render on all phones.
+;
+; Available placeholders per template:
+;   preliminary  -> {location} {time}
+;   details      -> {location} {time} {injury} {responsive} {ems} {reporter}
+;   false_alarm  -> {location} {time}
+;
+; >>> PLACEHOLDER: adjust wording to your site's needs.
+preliminary = ACCIDENT REPORTED at {location} at {time}. Respond immediately. Details may follow - do not wait.
+details = ACCIDENT DETAILS from {location} at {time}. Injury: {injury}. Person responsive: {responsive}. EMS/911 called: {ems}. Reported by: {reporter}.
+false_alarm = DISREGARD - false alarm from {location} at {time}.

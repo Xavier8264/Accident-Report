@@ -1,0 +1,12 @@
+# Real configuration holds Twilio secrets and the manager phone list - NEVER commit it.
+config.ini
+
+# Local incident log - keep on the machine, do not commit.
+accident_notifier.log
+
+# Python noise
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

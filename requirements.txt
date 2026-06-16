@@ -1,0 +1,7 @@
+# Shop-Floor Accident Notifier - dependencies
+#
+# tkinter, configparser, threading, logging, csv and datetime are part of the
+# Python standard library and are NOT listed here. The only third-party
+# dependency is the Twilio SDK, pinned for reproducible installs.
+
+twilio==9.10.9
