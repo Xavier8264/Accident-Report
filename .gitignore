@@ -1,5 +1,11 @@
-# Real configuration holds Twilio secrets and the manager phone list - NEVER commit it.
+# Real configuration holds the Brevo SMTP key and sender identity - NEVER commit it.
 config.ini
+
+# Manager roster (names, emails, phone numbers) - personal data, kept local.
+recipients.csv
+
+# Self-test state (timestamp of the last successful test) - local only.
+selftest_state.json
 
 # Local incident log - keep on the machine, do not commit.
 accident_notifier.log

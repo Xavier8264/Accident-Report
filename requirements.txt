@@ -1,7 +1,10 @@
 # Shop-Floor Accident Notifier - dependencies
 #
-# tkinter, configparser, threading, logging, csv and datetime are part of the
-# Python standard library and are NOT listed here. The only third-party
-# dependency is the Twilio SDK, pinned for reproducible installs.
-
-twilio==9.10.9
+# There are NONE. This tool runs on the Python standard library only:
+#   tkinter, smtplib, email, ssl, csv, json, configparser, threading, queue,
+#   logging and datetime are all built in.
+#
+# Email is sent through Brevo's standard SMTP relay using the stdlib `smtplib`,
+# so there is nothing to `pip install`. Just install Python 3 and run the app.
+#
+# (Kept as a file so existing setup instructions / shortcuts don't break.)

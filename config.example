@@ -7,48 +7,78 @@
 ;   2. Fill in every value below with your real settings.
 ;   3. config.ini is gitignored and must NEVER be committed (it holds secrets).
 ;
+; The manager list does NOT live here - it lives in "recipients.csv" and is
+; edited from inside the app (the "Manage recipients" button). That keeps the
+; frequently-edited roster separate from these secrets.
+;
 ; All values below are DUMMY PLACEHOLDERS - replace them.
 ; =============================================================================
 
-[twilio]
-; From your Twilio Console: https://console.twilio.com
-; >>> PLACEHOLDER: paste your real Twilio Account SID (starts with "AC...")
-account_sid = ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-; >>> PLACEHOLDER: paste your real Twilio Auth Token
-auth_token = your_auth_token_here
-; >>> PLACEHOLDER: the Twilio phone number messages are sent FROM, E.164 format
-from_number = +15550000000
+[email]
+; Alerts are sent as email through Brevo's free SMTP relay (300 emails/day,
+; free forever). Sign up at https://www.brevo.com, then in the dashboard go to:
+;   Transactional -> Settings -> SMTP & API -> SMTP   (to get the values below)
+;
+; Host/port are the same for everyone - leave these as-is unless Brevo says so.
+smtp_host = smtp-relay.brevo.com
+; Port 587 uses STARTTLS (recommended). 465 (SSL) also works.
+smtp_port = 587
+; >>> PLACEHOLDER: your Brevo "SMTP login" (an email address shown on the SMTP page).
+smtp_login = your-brevo-login@example.com
+; >>> PLACEHOLDER: a Brevo "SMTP key" (NOT your account password, NOT an API key).
+;     Generate one on the SMTP page: "Generate a new SMTP key".
+smtp_key = xsmtpsib-PLACEHOLDER-generate-this-in-brevo
+; >>> PLACEHOLDER: the FROM address managers will see. It must be a *verified*
+;     sender in Brevo (Senders, Domains & Dedicated IPs -> Senders -> Add a sender).
+from_email = alerts@your-shop.example.com
+; Display name shown next to the from address.
+from_name = Shop Floor Accident Notifier
+
+[sms]
+; SMS is OFF. Free SMS to US phones is not currently possible (A2P 10DLC is
+; mandatory and the old free email-to-SMS gateways are shut down), so email is
+; the active channel. This section is a reserved extension point: a future free
+; SMS path (e.g. an Android-phone HTTP gateway such as sms-gate.app) can be wired
+; into the SmsChannel class and turned on here. Leave this false for now.
+enabled = false
+; gateway_url  = http://192.168.1.50:8080/message
+; gateway_user =
+; gateway_pass =
 
 [location]
 ; >>> PLACEHOLDER: identifies THIS PC / station in every alert.
 ; e.g. "Welding Bay 3", "North Assembly Line", "Shop Floor - Door 2"
 identifier = Shop Floor Station 1
 
-[recipients]
-; The managers who receive every alert. This list is intentionally separate
-; from any other notification system.
+[selftest]
+; Biannual self-test: proves alerts can still reach managers BEFORE a real
+; emergency. The app reminds you when one is due and tracks the last run in
+; "selftest_state.json".
 ;
-; FORMAT: each line is   <label> = <Name>, <+phone>
-;   - The label on the left (1, 2, 3, ...) is just an identifier; use anything.
-;   - The value is the manager's display name, a comma, then the phone number
-;     in E.164 format (+countrycode...).
-;
-; >>> PLACEHOLDER: replace with your real managers and numbers.
-1 = Manager One, +15551112222
-2 = Manager Two, +15553334444
-3 = Manager Three, +15555556666
+; How many days between tests. 182 is about twice a year.
+interval_days = 182
+; Where a self-test is sent. "all" sends to the whole roster; or put a single
+; email address here to keep tests quiet (e.g. your own inbox).
+test_recipient = all
 
 [templates]
-; Message wording. Edit freely WITHOUT touching code.
-; Keep bodies SHORT, PLAIN TEXT and UPPERCASE where it adds urgency.
-; Avoid emoji / special characters that may not render on all phones.
+; Message wording. Edit freely WITHOUT touching code. Each alert has a SUBJECT
+; line and a BODY. Keep bodies SHORT and PLAIN.
 ;
 ; Available placeholders per template:
 ;   preliminary  -> {location} {time}
 ;   details      -> {location} {time} {injury} {responsive} {ems} {reporter}
 ;   false_alarm  -> {location} {time}
+;   selftest     -> {location} {time}
 ;
-; >>> PLACEHOLDER: adjust wording to your site's needs.
+preliminary_subject = ACCIDENT REPORTED - {location}
 preliminary = ACCIDENT REPORTED at {location} at {time}. Respond immediately. Details may follow - do not wait.
+
+details_subject = ACCIDENT DETAILS - {location}
 details = ACCIDENT DETAILS from {location} at {time}. Injury: {injury}. Person responsive: {responsive}. EMS/911 called: {ems}. Reported by: {reporter}.
-false_alarm = DISREGARD - false alarm from {location} at {time}.
+
+false_alarm_subject = DISREGARD - false alarm - {location}
+false_alarm = DISREGARD - false alarm from {location} at {time}. No action needed.
+
+selftest_subject = [TEST] Accident Notifier self-test - {location}
+selftest = This is a scheduled TEST from the Accident Notifier at {location}, sent {time}. No action needed - it just confirms alerts can still reach you.
