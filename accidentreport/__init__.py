@@ -15,4 +15,4 @@ just the accident-notification feature and nothing else.
 The Flask app object is created in the top-level app.py as `app:app`.
 """
 
-__version__ = "1.0.0"
+__version__ = "2.1.0"
