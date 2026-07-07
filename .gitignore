@@ -8,6 +8,13 @@ venv/
 # Editor / agent
 .claude/
 
+# Offline install wheels are platform/Python-specific binaries -- vendor per
+# rollout (see wheelhouse/README.txt), don't commit them.
+wheelhouse/*.whl
+
+# Vendored third-party service binary (see tools/README.txt)
+tools/nssm.exe
+
 # Local instance data & secrets
 # v2 keeps the SQLite DB, secret key, and recipients list OUTSIDE the repo
 # (see accidentreport/config.py -> ACCIDENTREPORT_DATA). Ignore any stray copies.
