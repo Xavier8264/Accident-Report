@@ -1,18 +1,26 @@
-# Real configuration holds the Brevo SMTP key and sender identity - NEVER commit it.
-config.ini
-
-# Manager roster (names, emails, phone numbers) - personal data, kept local.
-recipients.csv
-
-# Self-test state (timestamp of the last successful test) - local only.
-selftest_state.json
-
-# Local incident log - keep on the machine, do not commit.
-accident_notifier.log
-
-# Python noise
+# Python
 __pycache__/
 *.pyc
 *.pyo
 .venv/
 venv/
+
+# Editor / agent
+.claude/
+
+# Local instance data & secrets
+# v2 keeps the SQLite DB, secret key, and recipients list OUTSIDE the repo
+# (see accidentreport/config.py -> ACCIDENTREPORT_DATA). Ignore any stray copies.
+*.db
+*.sqlite
+*.sqlite3
+secret_key
+recipients.json
+.env
+
+# Legacy v1 local files (kept on disk, never committed)
+config.ini
+config.example
+accident_notifier.log
+selftest_state.json
+recipients.csv

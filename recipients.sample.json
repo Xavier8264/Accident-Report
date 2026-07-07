@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Plant Manager",
+    "email": "plant.manager@yourcompany.com",
+    "phone": "+14145550001",
+    "notify_email": true,
+    "notify_sms": true
+  },
+  {
+    "name": "EHS Lead",
+    "email": "ehs.lead@yourcompany.com",
+    "phone": "",
+    "notify_email": true,
+    "notify_sms": false
+  },
+  {
+    "name": "Shift Supervisor (on-call)",
+    "email": "",
+    "phone": "+14145550002",
+    "notify_email": false,
+    "notify_sms": true
+  }
+]

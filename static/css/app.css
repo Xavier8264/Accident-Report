@@ -1,0 +1,127 @@
+/* ===========================================================================
+   app.css -- standalone Accident Report styles.
+
+   Self-contained: the design tokens (:root), a minimal reset + topbar, and the
+   Incident Report styles recreated from the Bay Tracker Design System. No
+   dependency on the Bay Tracker's own app.css. A dark, high-contrast palette
+   built for cheap TVs / tablets viewed across a factory floor.
+   ========================================================================== */
+:root {
+  --bg:        #11161c;   /* page background          */
+  --panel:     #1b232c;   /* card / panel background  */
+  --panel-2:   #232e39;   /* nested control background*/
+  --text:      #f2f6fa;   /* primary text             */
+  --muted:     #9fb0c0;   /* secondary / label text   */
+  --border:    #33414f;   /* hairlines                */
+  --accent:    #4a86ff;   /* focus / primary action   */
+  --running:   #1f9d57;   /* green (success / logo)   */
+  --good:      #25b866;   /* success                  */
+  --warn:      #e6a417;   /* amber (near miss)        */
+  --delayed:   #d23b3b;   /* red (accident / danger)  */
+  --bad:       #ff5a5a;   /* error text               */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* topbar */
+.topbar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.topbar h1 { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: .3px; }
+.topbar .spacer { flex: 1; }
+.topbar .badge {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+}
+
+/* ===========================================================================
+   Incident report -- EHS accident / near-miss report.
+   ========================================================================== */
+.ir-wrap { max-width: 680px; padding: 22px 24px; }
+
+.ir-wrap [hidden] { display: none !important; }
+.ir-wrap:not(.is-accident) .ir-acc-only { display: none !important; }
+.ir-wrap:not(.is-nearmiss) .ir-nm-only { display: none !important; }
+
+.ir-head { display:flex; align-items:center; gap:12px; margin-bottom: 18px; }
+.ir-logo { position:relative; display:inline-flex; width:30px; height:30px; border-radius:7px;
+  background: var(--running); flex:none; }
+.ir-logo span { position:absolute; top:50%; left:50%; background:#fff; border-radius:2px; }
+.ir-logo span:nth-child(1) { width:18px; height:6px; transform: translate(-50%,-50%); }
+.ir-logo span:nth-child(2) { width:6px; height:18px; transform: translate(-50%,-50%); }
+.ir-title { font-size:19px; font-weight:800; }
+.ir-sub { font-size:12px; color: var(--muted); }
+.ir-lede { color: var(--muted); font-size:13px; margin-bottom:14px; }
+
+.ir-chooser { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.ir-choice { text-align:left; cursor:pointer; background: var(--panel-2);
+  border:2px solid var(--border); border-radius:10px; padding:14px 16px; color: var(--text);
+  display:flex; flex-direction:column; gap:3px; font: inherit; }
+.ir-choice:hover { border-color: var(--muted); }
+.ir-choice-t { font-size:17px; font-weight:800; }
+.ir-choice-d { font-size:12px; font-weight:500; opacity:.6; }
+
+.ir-typebanner { display:flex; align-items:center; gap:10px; border-radius:10px;
+  padding:12px 16px; margin-bottom:12px; }
+#ir-banner-acc { background: var(--delayed); color:#fff; }
+#ir-banner-nm  { background: var(--warn); color:#1a1205; }
+.ir-tb-t { font-size:16px; font-weight:800; }
+.ir-tb-d { font-size:12px; opacity:.85; }
+
+.ir-notify { display:flex; align-items:center; gap:12px; background: var(--panel-2);
+  border-radius:8px; padding:10px 12px; flex-wrap:wrap; margin-bottom:12px; }
+.ir-notify-txt { flex:1; min-width:180px; font-size:13px; color: var(--muted); }
+.ir-notify-txt b { color: var(--text); }
+.ir-confirm { background: rgba(214,59,59,.12); border:1px solid var(--delayed);
+  border-radius:8px; padding:12px 14px; margin-bottom:12px; }
+.ir-confirm-txt { font-size:13px; margin-bottom:10px; }
+.ir-confirm-row { display:flex; gap:8px; }
+.ir-prelim-sent { background: rgba(37,184,102,.1); border:1px solid var(--running);
+  border-radius:8px; padding:10px 12px; font-size:13px; color:#bfe8cf; margin-bottom:12px; }
+
+.ir-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ir-field { display:flex; flex-direction:column; }
+.ir-col-full { grid-column: 1 / -1; }
+.ir-label { font-size:13px; color: var(--muted); margin:8px 0 4px; }
+.ir-input { font: inherit; font-size:15px; background: var(--panel); color: var(--text);
+  border:1px solid var(--border); border-radius:8px; padding:10px 12px; width:100%;
+  box-sizing:border-box; }
+.ir-input:focus { outline:none; border-color: var(--accent); }
+textarea.ir-input { resize: vertical; }
+.ir-input-initials { width:110px; flex:none; }
+
+.ir-actions { display:flex; gap:10px; margin-top:18px; }
+.ir-btn { font: inherit; font-weight:700; cursor:pointer; background: var(--panel-2);
+  color: var(--text); border:1px solid var(--border); border-radius:8px; padding:10px 16px; }
+.ir-btn:hover { border-color: var(--muted); }
+.ir-btn:disabled { opacity:.45; cursor:default; }
+.ir-btn.sm { padding:7px 12px; font-size:13px; }
+.ir-btn.danger { background: var(--delayed); border-color: var(--delayed); color:#fff; }
+.ir-btn.warn { background: var(--warn); border-color: var(--warn); color:#1a1205; }
+#ir-submit { flex:1; }
+.is-nearmiss #ir-submit { background: var(--warn); border-color: var(--warn); color:#1a1205; }
+.is-accident #ir-submit { background: var(--delayed); border-color: var(--delayed); color:#fff; }
+#ir-submit:disabled { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+
+.ir-hint { font-size:12px; color: var(--muted); margin-top:8px; }
+.ir-hint.is-error { color: var(--bad); }
+
+.ir-done-head { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700;
+  color: var(--good); margin-bottom:10px; }
+.ir-done-sub { font-size:14px; color: var(--muted); line-height:1.6; }
+.ir-sent-card { margin-top:12px; background: var(--panel); border:1px solid var(--border);
+  border-left:3px solid var(--good); border-radius:10px; padding:10px 12px; }
+.ir-sent-card.prelim { border-left-color: var(--delayed); }
+.ir-sent-meta { font-size:11px; color: var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
+.ir-sent-body { font-size:12.5px; white-space:pre-wrap; line-height:1.5; color:#dfe7ee; }
+
+@media (max-width: 560px) {
+  .ir-chooser, .ir-grid { grid-template-columns: 1fr; }
+}
